@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <title>Калькулятор тарифов</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="calc-section">
+    <div class="container-fluid px-0">
+        <div class="calc-wrapper">
+
+            <div class="calc-left">
+                <div class="calc-left-inner">
+                    <div class="section-eyebrow">Настройте параметры</div>
+                    <h1 class="calc-title">Калькулятор<br><span class="accent-text">тарифов</span></h1>
+
+                    <div class="form-block">
+                        <label class="form-label-custom">Регион передвижения</label>
+                        <div class="custom-select-wrap">
+                            <select id="region" class="custom-select-el">
+                                <option value="1200">Ленинградская область</option>
+                                <option value="800">Московская область</option>
+                                <option value="500">Краснодарский край</option>
+                            </select>
+                            <div class="custom-select-arrow">
+                                <svg width="14" height="9" viewBox="0 0 14 9"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-block">
+                        <label class="form-label-custom">Прокачка</label>
+                        <div class="range-card">
+                            <div class="range-header">
+                                <span class="range-value" id="tonsValue">200 тонн</span>
+                                <span class="range-max-hint" id="maxHint">макс. 1200</span>
+                            </div>
+                            <div class="range-track-wrap">
+                                <input type="range" id="tons" min="0" max="1200" value="200" class="custom-range">
+                            </div>
+                            <div class="range-ticks">
+                                <span>0</span>
+                                <span id="midTick">600</span>
+                                <span id="maxTick">1200</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-block">
+                        <label class="form-label-custom">Тип топлива</label>
+                        <div class="fuel-tabs-wrap">
+                            <button class="fuel-tab active" data-fuel="benz">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 3h10l2 4H3L5 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="3" y="7" width="14" height="14" rx="1" stroke="currentColor" stroke-width="1.8"/><path d="M17 11h2a1 1 0 011 1v4a1 1 0 01-1 1h-2" stroke="currentColor" stroke-width="1.8"/></svg>
+                                Бензин
+                            </button>
+                            <button class="fuel-tab" data-fuel="gas">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                                Газ
+                            </button>
+                            <button class="fuel-tab" data-fuel="diesel">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3C8 8 6 12 6 16a6 6 0 0012 0c0-4-2-8-6-13z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                                Дизель
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-block">
+                        <label class="form-label-custom">Любимый бренд</label>
+                        <div class="brands-grid" id="brandsGrid">
+                            <div class="brand-item" id="bi-rosneft" data-brand="rosneft">
+                                <div class="brand-circle">
+                                    <svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#fff0f0"/><text x="16" y="21" font-size="14" text-anchor="middle" fill="#cc0000" font-weight="800" font-family="Manrope,Arial">Р</text></svg>
+                                </div>
+                                <span>Роснефть</span>
+                            </div>
+                            <div class="brand-item" id="bi-tatneft" data-brand="tatneft">
+                                <div class="brand-circle">
+                                    <svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#f0fff4"/><text x="16" y="21" font-size="14" text-anchor="middle" fill="#006633" font-weight="800" font-family="Manrope,Arial">Т</text></svg>
+                                </div>
+                                <span>Татнефть</span>
+                            </div>
+                            <div class="brand-item" id="bi-lukoil" data-brand="lukoil">
+                                <div class="brand-circle">
+                                    <svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#fff8f0"/><text x="16" y="21" font-size="13" text-anchor="middle" fill="#e07000" font-weight="800" font-family="Manrope,Arial">Л</text></svg>
+                                </div>
+                                <span>Лукойл</span>
+                            </div>
+                            <div class="brand-item" id="bi-shell" data-brand="shell">
+                                <div class="brand-circle">
+                                    <svg width="32" height="32" viewBox="0 0 32 32"><defs><radialGradient id="sg" cx="40%" cy="30%"><stop offset="0%" stop-color="#ffe566"/><stop offset="100%" stop-color="#f5a200"/></radialGradient></defs><circle cx="16" cy="16" r="14" fill="#fffbe8"/><path d="M16 4L19.5 12L28 13.5L22 19.5L23.5 28L16 24L8.5 28L10 19.5L4 13.5L12.5 12Z" fill="url(#sg)"/></svg>
+                                </div>
+                                <span>Shell</span>
+                            </div>
+                            <div class="brand-item" id="bi-gazprom" data-brand="gazprom">
+                                <div class="brand-circle">
+                                    <svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#f0f4ff"/><text x="16" y="21" font-size="14" text-anchor="middle" fill="#003580" font-weight="800" font-family="Manrope,Arial">Г</text></svg>
+                                </div>
+                                <span>Газпром</span>
+                            </div>
+                            <div class="brand-item" id="bi-bashneft" data-brand="bashneft">
+                                <div class="brand-circle">
+                                    <svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#f5f5f5"/><text x="16" y="21" font-size="13" text-anchor="middle" fill="#444" font-weight="800" font-family="Manrope,Arial">Б</text></svg>
+                                </div>
+                                <span>Башнефть</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-block">
+                        <label class="form-label-custom">Доп. услуги <span class="services-counter" id="servicesCount">(0/4)</span></label>
+                        <div class="services-grid">
+                            <div class="service-item" data-service="fine">
+                                <div class="service-icon">
+                                    <svg width="22" height="22" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.8"/><line x1="14" y1="8" x2="14" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="20" r="1.3" fill="currentColor"/></svg>
+                                </div>
+                                <span>Штрафы</span>
+                            </div>
+                            <div class="service-item active" data-service="parking">
+                                <div class="service-icon">
+                                    <svg width="22" height="22" viewBox="0 0 28 28" fill="none"><rect x="4" y="4" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="M11 9h5a3.5 3.5 0 010 7h-5V9z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><line x1="11" y1="19" x2="11" y2="16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                                </div>
+                                <span>Парковки</span>
+                            </div>
+                            <div class="service-item" data-service="edo">
+                                <div class="service-icon">
+                                    <svg width="22" height="22" viewBox="0 0 28 28" fill="none"><rect x="5" y="3" width="18" height="22" rx="2" stroke="currentColor" stroke-width="1.8"/><line x1="9" y1="10" x2="19" y2="10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="9" y1="14" x2="19" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="9" y1="18" x2="15" y2="18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                </div>
+                                <span>ЭДО</span>
+                            </div>
+                            <div class="service-item active" data-service="wash">
+                                <div class="service-icon">
+                                    <svg width="22" height="22" viewBox="0 0 28 28" fill="none"><path d="M14 5C10 10 8 14 8 18a6 6 0 0012 0c0-4-2-8-6-13z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                                </div>
+                                <span>Мойки</span>
+                            </div>
+                            <div class="service-item" data-service="delay">
+                                <div class="service-icon">
+                                    <svg width="22" height="22" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="1.8"/><polyline points="14,8 14,14 18,17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </div>
+                                <span>Отсрочка</span>
+                            </div>
+                            <div class="service-item" data-service="tele">
+                                <div class="service-icon">
+                                    <svg width="22" height="22" viewBox="0 0 28 28" fill="none"><path d="M3 21Q14 5 25 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 21Q14 11 21 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="14" cy="21" r="2" fill="currentColor"/></svg>
+                                </div>
+                                <span>Телематика</span>
+                            </div>
+                            <div class="service-item" data-service="ppr">
+                                <div class="service-icon">
+                                    <svg width="22" height="22" viewBox="0 0 28 28" fill="none"><rect x="3" y="8" width="22" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><line x1="3" y1="12" x2="25" y2="12" stroke="currentColor" stroke-width="1.8"/><line x1="7" y1="17" x2="12" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                                </div>
+                                <span>PPRPAY</span>
+                            </div>
+                            <div class="service-item active" data-service="sms">
+                                <div class="service-icon">
+                                    <svg width="22" height="22" viewBox="0 0 28 28" fill="none"><path d="M4 5Q4 4 5 4h18q1 0 1 1v13q0 1-1 1H10L4 23V5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                                </div>
+                                <span>СМС</span>
+                            </div>
+                            <div class="service-item" data-service="insurance">
+                                <div class="service-icon">
+                                    <svg width="22" height="22" viewBox="0 0 28 28" fill="none"><path d="M14 3L22 7v9q0 7-8 9-8-2-8-9V7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><polyline points="10,14 13,17 18,11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </div>
+                                <span>Страховка</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calc-right">
+                <div class="calc-right-inner">
+
+                    <div class="tariff-header">
+                        <span class="tariff-subtitle">Подходящий тариф</span>
+                        <div class="tariff-badge" id="tariffBadge">
+                            <span class="tariff-star">★</span>
+                            <span id="tariffName">Избранный</span>
+                        </div>
+                    </div>
+
+                    <div class="fuel-card">
+                        <div class="fuel-card-glow"></div>
+                        <div class="card-chip">
+                            <svg width="36" height="28" viewBox="0 0 36 28"><rect x="0" y="0" width="36" height="28" rx="4" fill="rgba(255,255,255,0.25)"/><line x1="12" y1="0" x2="12" y2="28" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="24" y1="0" x2="24" y2="28" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="0" y1="10" x2="36" y2="10" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="0" y1="18" x2="36" y2="18" stroke="rgba(255,255,255,0.3)" stroke-width="1"/></svg>
+                        </div>
+                        <div class="card-network">VISA</div>
+                        <div class="card-number-row">
+                            <span class="dots">●●●●</span>
+                            <span class="dots">●●●●</span>
+                            <span class="dots">●●●●</span>
+                            <span class="real-digits">4423</span>
+                        </div>
+                        <div class="card-bottom-row">
+                            <div>
+                                <div class="card-meta-label">ДЕРЖАТЕЛЬ</div>
+                                <div class="card-meta-val">Jonah Hawes</div>
+                            </div>
+                            <div>
+                                <div class="card-meta-label">СРОК</div>
+                                <div class="card-meta-val">17/11</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#" class="azs-link">
+                        <svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.4"/><text x="8" y="12.5" font-size="9" text-anchor="middle" fill="currentColor" font-weight="700" font-family="Manrope">i</text></svg>
+                        Сеть АЗС на карте
+                    </a>
+
+                    <div class="divider"></div>
+
+                    <div class="promo-section">
+                        <div class="promo-title">Выберите промо-акцию:</div>
+                        <div class="promo-grid">
+                            <div class="promo-col">
+                                <button class="promo-btn" data-promo="50">50%</button>
+                                <span class="promo-label">Экономия<br>на штрафах</span>
+                            </div>
+                            <div class="promo-col">
+                                <button class="promo-btn" data-promo="20">20%</button>
+                                <span class="promo-label">Возврат<br>НДС</span>
+                            </div>
+                            <div class="promo-col">
+                                <button class="promo-btn" data-promo="5">5%</button>
+                                <span class="promo-label">Скидка<br>на мойку</span>
+                            </div>
+                            <div class="promo-col">
+                                <button class="promo-btn active" data-promo="2">2%</button>
+                                <span class="promo-label">Скидка<br>на топливо</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="savings-block">
+                        <div class="savings-label">Ваша экономия:</div>
+                        <div class="savings-amounts">
+                            <div class="savings-item">
+                                <span class="savings-period">В ГОД</span>
+                                <strong class="savings-value" id="yearSave">—</strong>
+                            </div>
+                            <div class="savings-divider-v"></div>
+                            <div class="savings-item">
+                                <span class="savings-period">В МЕСЯЦ</span>
+                                <strong class="savings-value" id="monthSave">—</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="order-btn" id="openModal">
+                        Заказать тариф «<span id="orderTariffName">Избранный</span>»
+                        <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+
+                    <div class="calc-loading" id="calcLoading">
+                        <div class="loading-dot"></div>
+                        <div class="loading-dot"></div>
+                        <div class="loading-dot"></div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<div class="modal-overlay" id="modal">
+    <div class="modal-box">
+        <button class="modal-close-btn" id="closeModal">
+            <svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="modal-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 2L20 12L30 13.5L23 20.5L25 30L16 25.5L7 30L9 20.5L2 13.5L12 12Z" fill="#FFC800" stroke="#F0BC00" stroke-width="1"/></svg>
+        </div>
+        <h2 class="modal-title">Заказать тариф<br>«<span id="modalTariffName">Избранный</span>»</h2>
+
+        <div class="modal-form" id="modalForm">
+            <div class="form-field">
+                <label>ИНН</label>
+                <input type="text" id="inn" placeholder="12 цифр" maxlength="12" inputmode="numeric">
+            </div>
+            <div class="form-field">
+                <label>Телефон</label>
+                <input type="tel" id="phone" placeholder="11 цифр" maxlength="11" inputmode="numeric">
+            </div>
+            <div class="form-field">
+                <label>E-mail</label>
+                <input type="email" id="email" placeholder="example@mail.ru">
+            </div>
+            <label class="agree-label">
+                <input type="checkbox" id="agree" checked>
+                <span class="agree-checkmark"></span>
+                <span class="agree-text">Согласен с обработкой персональных данных</span>
+            </label>
+            <button class="submit-btn" id="sendForm">
+                <span id="sendBtnText">Заказать тариф</span>
+                <div class="btn-spinner" id="btnSpinner" style="display:none"></div>
+            </button>
+            <div class="form-message" id="formMessage"></div>
+        </div>
+
+        <div class="modal-summary" id="modalSummary">
+            <div class="summary-row">
+                <span>Регион:</span><strong id="sumRegion">—</strong>
+            </div>
+            <div class="summary-row">
+                <span>Топливо:</span><strong id="sumFuel">—</strong>
+            </div>
+            <div class="summary-row">
+                <span>Прокачка:</span><strong id="sumTons">—</strong>
+            </div>
+            <div class="summary-row">
+                <span>Тариф:</span><strong id="sumTariff">—</strong>
+            </div>
+            <div class="summary-row">
+                <span>Экономия/год:</span><strong id="sumSave">—</strong>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
